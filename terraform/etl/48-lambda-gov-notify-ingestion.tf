@@ -1,6 +1,6 @@
 locals {
   govnotify_tables                = ["notifications", "received_text_messages"]
-  create_govnotify_resource_count = local.is_live_environment ? 1 : 0
+  create_govnotify_resource_count = local.is_production_environment ? 1 : 0
 }
 
 data "aws_iam_policy_document" "housing_s3_access" {
@@ -193,6 +193,7 @@ resource "aws_cloudwatch_event_rule" "govnotify_housing_repairs_trigger_event" {
 
 # Create a Lambda Permission to allow CloudWatch to invoke the GovNotify Housing Repairs Lambda function.
 resource "aws_lambda_permission" "allow_cloudwatch_to_call_govnotify" {
+  count         = local.create_govnotify_resource_count
   statement_id  = "AllowCloudWatchToInvokeGovNotifyFunction"
   action        = "lambda:InvokeFunction"
   function_name = module.gov-notify-ingestion-housing-repairs[0].lambda_function_arn
@@ -215,7 +216,7 @@ resource "aws_cloudwatch_event_target" "govnotify_housing_repairs_trigger_event_
 }
 
 resource "aws_glue_crawler" "govnotify_housing_repairs_landing_zone" {
-  for_each = { for idx, source in local.govnotify_tables : idx => source }
+  for_each = local.is_production_environment ? { for idx, source in local.govnotify_tables : idx => source } : {}
 
   database_name = "${local.identifier_prefix}-landing-zone-database"
   name          = "${local.short_identifier_prefix}GovNotify Housing Repairs Landing Zone ${each.value}"
@@ -236,7 +237,7 @@ resource "aws_glue_crawler" "govnotify_housing_repairs_landing_zone" {
 }
 
 resource "aws_glue_crawler" "govnotify_housing_repairs_raw_zone" {
-  for_each = { for idx, source in local.govnotify_tables : idx => source }
+  for_each = local.is_production_environment ? { for idx, source in local.govnotify_tables : idx => source } : {}
 
   database_name = module.department_housing_data_source.raw_zone_catalog_database_name
   name          = "${local.short_identifier_prefix}GovNotify Housing Repairs Raw Zone ${each.value}"

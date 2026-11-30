@@ -1,6 +1,6 @@
 locals {
   govnotify_tables_customer_services                = ["notifications", "received_text_messages"]
-  create_govnotify_customer_services_resource_count = local.is_live_environment ? 1 : 0
+  create_govnotify_customer_services_resource_count = local.is_production_environment ? 1 : 0
 }
 
 data "aws_iam_policy_document" "customer_services_s3_access" {
@@ -194,6 +194,7 @@ resource "aws_cloudwatch_event_rule" "govnotify_customer_services_trigger_event"
 
 # Create a Lambda Permission to allow CloudWatch to invoke the GovNotify Customer Services Lambda function.
 resource "aws_lambda_permission" "allow_cloudwatch_to_call_govnotify_customer_services" {
+  count         = local.create_govnotify_customer_services_resource_count
   statement_id  = "AllowCloudWatchToInvokeGovNotifyFunction"
   action        = "lambda:InvokeFunction"
   function_name = module.gov-notify-ingestion-customer-services[0].lambda_function_arn
@@ -219,7 +220,7 @@ resource "aws_cloudwatch_event_target" "govnotify_customer_services_trigger_even
 }
 
 resource "aws_glue_crawler" "govnotify_customer_services_landing_zone" {
-  for_each = { for idx, source in local.govnotify_tables_customer_services : idx => source }
+  for_each = local.is_production_environment ? { for idx, source in local.govnotify_tables_customer_services : idx => source } : {}
 
   database_name = "${local.identifier_prefix}-landing-zone-database"
   name          = "${local.short_identifier_prefix}GovNotify Customer Services Landing Zone ${each.value}"
@@ -239,7 +240,7 @@ resource "aws_glue_crawler" "govnotify_customer_services_landing_zone" {
 }
 
 resource "aws_glue_crawler" "govnotify_customer_services_raw_zone" {
-  for_each = { for idx, source in local.govnotify_tables_customer_services : idx => source }
+  for_each = local.is_production_environment ? { for idx, source in local.govnotify_tables_customer_services : idx => source } : {}
 
   database_name = module.department_customer_services_data_source.raw_zone_catalog_database_name
   name          = "${local.short_identifier_prefix}GovNotify Customer Services Raw Zone ${each.value}"
