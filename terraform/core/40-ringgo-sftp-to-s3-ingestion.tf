@@ -1,9 +1,9 @@
 locals {
-  ringgo_copy_glue_job__trigger_name = local.is_live_environment ? module.ringgo_sftp_data_to_raw[0].trigger_name : ""
+  ringgo_copy_glue_job__trigger_name = local.is_production_environment ? module.ringgo_sftp_data_to_raw[0].trigger_name : ""
 }
 
 module "sftp_to_s3_ingestion" {
-  count                     = local.is_live_environment ? 1 : 0
+  count                     = local.is_production_environment ? 1 : 0
   source                    = "../modules/api-ingestion-lambda"
   tags                      = module.tags.values
   is_production_environment = local.is_production_environment
@@ -51,17 +51,13 @@ locals {
 }
 
 resource "aws_glue_catalog_database" "parking_ringgo_sftp_catalog_database" {
-  count = local.is_live_environment ? 1 : 0
+  count = local.is_production_environment ? 1 : 0
   name  = "${local.short_identifier_prefix}parking-ringgo-sftp-raw-zone"
-
-  lifecycle {
-    prevent_destroy = true
-  }
 }
 
 module "ringgo_sftp_data_to_raw" {
   source                     = "../modules/aws-glue-job"
-  count                      = local.is_live_environment ? 1 : 0
+  count                      = local.is_production_environment ? 1 : 0
   is_production_environment  = local.is_production_environment
   is_live_environment        = local.is_live_environment
   job_name                   = "${local.short_identifier_prefix}Parking copy RingGo SFTP data to raw"

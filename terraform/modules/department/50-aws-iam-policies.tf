@@ -19,13 +19,14 @@ locals {
     ]
   }
 
-  common_department_databases = [
+  common_department_databases = distinct([
     aws_glue_catalog_database.raw_zone_catalog_database.name,
     aws_glue_catalog_database.refined_zone_catalog_database.name,
     aws_glue_catalog_database.trusted_zone_catalog_database.name,
     "unrestricted-*-zone",
+    "${local.glue_database_prefix}unrestricted-*-zone",
     "${var.identifier_prefix}-raw-zone-unrestricted-address-api"
-  ]
+  ])
 
   department_user_uploads_databases = var.user_uploads_catalog_enabled ? [
     "${replace(local.department_identifier, "-", "_")}_user_uploads_db"
