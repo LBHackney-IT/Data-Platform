@@ -22,6 +22,7 @@ locals {
   application_snake               = lower(replace(var.application, " ", "-"))
   identifier_prefix               = lower("${local.application_snake}-${local.environment}")
   short_identifier_prefix         = lower(replace(local.is_live_environment ? "" : "${terraform.workspace}-", " ", "-"))
+  glue_database_prefix            = local.is_live_environment && !local.is_production_environment ? "stg__" : ""
   google_group_admin_display_name = local.is_live_environment ? "saml-aws-data-platform-super-admins@hackney.gov.uk" : var.email_to_notify
   subnet_ids_list                 = tolist(data.aws_subnets.network.ids)
 }
