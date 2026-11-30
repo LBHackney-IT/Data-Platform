@@ -168,16 +168,16 @@ resource "aws_iam_role_policy" "mosaic_transformations" {
         ]
         Resource = [
           "arn:aws:glue:${var.aws_deploy_region}:${var.aws_deploy_account_id}:catalog",
-          "arn:aws:glue:${var.aws_deploy_region}:${var.aws_deploy_account_id}:database/mosaic_raw",
-          "arn:aws:glue:${var.aws_deploy_region}:${var.aws_deploy_account_id}:table/mosaic_raw/*",
-          "arn:aws:glue:${var.aws_deploy_region}:${var.aws_deploy_account_id}:database/mosaic_refined",
-          "arn:aws:glue:${var.aws_deploy_region}:${var.aws_deploy_account_id}:table/mosaic_refined/*",
-          "arn:aws:glue:${var.aws_deploy_region}:${var.aws_deploy_account_id}:database/child-fam-services-raw-zone",
-          "arn:aws:glue:${var.aws_deploy_region}:${var.aws_deploy_account_id}:table/child-fam-services-raw-zone/*",
-          "arn:aws:glue:${var.aws_deploy_region}:${var.aws_deploy_account_id}:database/child-fam-services-refined-zone",
-          "arn:aws:glue:${var.aws_deploy_region}:${var.aws_deploy_account_id}:table/child-fam-services-refined-zone/*",
-          "arn:aws:glue:${var.aws_deploy_region}:${var.aws_deploy_account_id}:database/unrestricted-raw-zone",
-          "arn:aws:glue:${var.aws_deploy_region}:${var.aws_deploy_account_id}:table/unrestricted-raw-zone/*",
+          "arn:aws:glue:${var.aws_deploy_region}:${var.aws_deploy_account_id}:database/${aws_glue_catalog_database.mosaic_raw.name}",
+          "arn:aws:glue:${var.aws_deploy_region}:${var.aws_deploy_account_id}:table/${aws_glue_catalog_database.mosaic_raw.name}/*",
+          "arn:aws:glue:${var.aws_deploy_region}:${var.aws_deploy_account_id}:database/${aws_glue_catalog_database.mosaic_refined.name}",
+          "arn:aws:glue:${var.aws_deploy_region}:${var.aws_deploy_account_id}:table/${aws_glue_catalog_database.mosaic_refined.name}/*",
+          "arn:aws:glue:${var.aws_deploy_region}:${var.aws_deploy_account_id}:database/${module.department_children_family_services_data_source.raw_zone_catalog_database_name}",
+          "arn:aws:glue:${var.aws_deploy_region}:${var.aws_deploy_account_id}:table/${module.department_children_family_services_data_source.raw_zone_catalog_database_name}/*",
+          "arn:aws:glue:${var.aws_deploy_region}:${var.aws_deploy_account_id}:database/${module.department_children_family_services_data_source.refined_zone_catalog_database_name}",
+          "arn:aws:glue:${var.aws_deploy_region}:${var.aws_deploy_account_id}:table/${module.department_children_family_services_data_source.refined_zone_catalog_database_name}/*",
+          "arn:aws:glue:${var.aws_deploy_region}:${var.aws_deploy_account_id}:database/${module.department_unrestricted_data_source.raw_zone_catalog_database_name}",
+          "arn:aws:glue:${var.aws_deploy_region}:${var.aws_deploy_account_id}:table/${module.department_unrestricted_data_source.raw_zone_catalog_database_name}/*",
         ]
       },
       {
@@ -186,8 +186,8 @@ resource "aws_iam_role_policy" "mosaic_transformations" {
         Action = ["glue:CreateTable", "glue:DeleteTable"]
         Resource = [
           "arn:aws:glue:${var.aws_deploy_region}:${var.aws_deploy_account_id}:catalog",
-          "arn:aws:glue:${var.aws_deploy_region}:${var.aws_deploy_account_id}:database/mosaic_refined",
-          "arn:aws:glue:${var.aws_deploy_region}:${var.aws_deploy_account_id}:table/mosaic_refined/*",
+          "arn:aws:glue:${var.aws_deploy_region}:${var.aws_deploy_account_id}:database/${aws_glue_catalog_database.mosaic_refined.name}",
+          "arn:aws:glue:${var.aws_deploy_region}:${var.aws_deploy_account_id}:table/${aws_glue_catalog_database.mosaic_refined.name}/*",
         ]
       },
       {
