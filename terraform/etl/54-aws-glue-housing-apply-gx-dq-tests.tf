@@ -3,7 +3,7 @@ module "housing_apply_gx_dq_tests" {
   is_production_environment = local.is_production_environment
   is_live_environment       = local.is_live_environment
 
-  count = local.is_live_environment ? 1 : 0
+  count = local.is_production_environment ? 1 : 0
 
   department                     = module.department_housing_data_source
   job_name                       = "${local.short_identifier_prefix}Housing GX Data Quality Testing"
@@ -39,7 +39,7 @@ module "housing_gx_dq_metadata" {
   is_production_environment = local.is_production_environment
   is_live_environment       = local.is_live_environment
 
-  count = local.is_live_environment ? 1 : 0
+  count = local.is_production_environment ? 1 : 0
 
   department                     = module.department_housing_data_source
   job_name                       = "${local.short_identifier_prefix}Housing GX Data Quality Metadata"
@@ -72,7 +72,7 @@ resource "aws_glue_trigger" "housing_gx_dq_metadata" {
   type    = "CONDITIONAL"
   tags    = module.department_housing_data_source.tags
   enabled = local.is_production_environment
-  count   = local.is_live_environment ? 1 : 0
+  count   = local.is_production_environment ? 1 : 0
 
   actions {
     job_name = "${local.short_identifier_prefix}Housing GX Data Quality Metadata"

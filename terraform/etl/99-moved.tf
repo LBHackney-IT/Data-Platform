@@ -64,3 +64,18 @@ moved {
   from = aws_secretsmanager_secret_version.environmental_health_fsa_api_creds
   to   = aws_secretsmanager_secret_version.env_health_fsa_api_creds
 }
+
+moved {
+  from = aws_lambda_permission.allow_cloudwatch_to_call_govnotify
+  to   = aws_lambda_permission.allow_cloudwatch_to_call_govnotify[0]
+}
+
+moved {
+  from = aws_lambda_permission.allow_cloudwatch_to_call_govnotify_customer_services
+  to   = aws_lambda_permission.allow_cloudwatch_to_call_govnotify_customer_services[0]
+}
+
+moved {
+  from = aws_lambda_permission.allow_cloudwatch_to_call_govnotify_housing_lbh_communal_repairs
+  to   = aws_lambda_permission.allow_cloudwatch_to_call_govnotify_housing_lbh_communal_repairs[0]
+}

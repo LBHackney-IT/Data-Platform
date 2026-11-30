@@ -1,5 +1,5 @@
 resource "aws_glue_crawler" "streetscene_street_systems_raw_zone" {
-  count         = local.is_live_environment ? 1 : 0
+  count         = local.is_production_environment ? 1 : 0
   name          = "${local.short_identifier_prefix}Streetscene Traffic Counters Raw Zone"
   role          = data.aws_iam_role.glue_role.arn
   database_name = "streetscene-raw-zone"
@@ -34,7 +34,7 @@ locals {
 }
 
 resource "aws_glue_crawler" "google_sheet_ingestion_raw_zone" {
-  for_each      = local.is_live_environment ? local.departments : {}
+  for_each      = local.is_production_environment ? local.departments : {}
   name          = "${local.short_identifier_prefix}${each.value.identifier}-google-sheet-ingestion-raw-zone"
   role          = data.aws_iam_role.glue_role.arn
   database_name = each.value.raw_zone_catalog_database_name
@@ -58,7 +58,7 @@ resource "aws_glue_crawler" "google_sheet_ingestion_raw_zone" {
 }
 
 resource "aws_glue_crawler" "housing_service_requests_ieg4" {
-  count         = local.is_live_environment ? 1 : 0
+  count         = local.is_production_environment ? 1 : 0
   name          = "housing-service-requests-ieg4-crawler"
   role          = module.department_housing_data_source.glue_role_arn
   database_name = aws_glue_catalog_database.housing_service_requests_ieg4.name

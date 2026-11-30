@@ -64,6 +64,7 @@ resource "aws_cloudwatch_event_rule" "govnotify_housing_lbh_communal_repairs_tri
 }
 
 resource "aws_lambda_permission" "allow_cloudwatch_to_call_govnotify_housing_lbh_communal_repairs" {
+  count         = local.create_govnotify_resource_count
   statement_id  = "AllowCloudWatchToInvokeGovNotifyFunction"
   action        = "lambda:InvokeFunction"
   function_name = module.gov-notify-ingestion-housing-communal-repairs[0].lambda_function_arn
@@ -88,7 +89,7 @@ resource "aws_cloudwatch_event_target" "govnotify_housing_lbh_communal_repairs_t
 }
 
 resource "aws_glue_crawler" "govnotify_housing_lbh_communal_repairs_landing_zone" {
-  for_each = { for idx, source in local.govnotify_tables_housing_communal_repairs : idx => source }
+  for_each = local.is_production_environment ? { for idx, source in local.govnotify_tables_housing_communal_repairs : idx => source } : {}
 
   database_name = "${local.identifier_prefix}-landing-zone-database"
   name          = "${local.short_identifier_prefix}GovNotify Housing LBH Communal Repairs Landing Zone ${each.value}"
@@ -108,7 +109,7 @@ resource "aws_glue_crawler" "govnotify_housing_lbh_communal_repairs_landing_zone
 }
 
 resource "aws_glue_crawler" "govnotify_housing_lbh_communal_repairs_raw_zone" {
-  for_each = { for idx, source in local.govnotify_tables_housing_communal_repairs : idx => source }
+  for_each = local.is_production_environment ? { for idx, source in local.govnotify_tables_housing_communal_repairs : idx => source } : {}
 
   database_name = module.department_housing_data_source.raw_zone_catalog_database_name
   name          = "${local.short_identifier_prefix}GovNotify Housing LBH Communal Repairs Raw Zone ${each.value}"

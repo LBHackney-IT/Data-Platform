@@ -1,5 +1,5 @@
 module "env_enforcement_estate_cleaning" {
-  count = local.is_live_environment ? 1 : 0
+  count = local.is_production_environment ? 1 : 0
 
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
@@ -46,7 +46,7 @@ module "env_enforcement_estate_cleaning" {
 }
 
 module "env_enforcement_fix_my_street_noise" {
-  count = local.is_live_environment ? 1 : 0
+  count = local.is_production_environment ? 1 : 0
 
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
@@ -81,7 +81,7 @@ module "env_enforcement_fix_my_street_noise" {
 }
 
 module "data_and_insight_hb_combined" {
-  count = local.is_live_environment ? 1 : 0
+  count = local.is_production_environment ? 1 : 0
 
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
@@ -116,7 +116,7 @@ module "data_and_insight_hb_combined" {
 }
 
 module "Cash_Collection_Date" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -152,7 +152,7 @@ module "Cash_Collection_Date" {
 }
 
 module "Cedar_Backing_Data" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -188,7 +188,7 @@ module "Cedar_Backing_Data" {
 }
 
 module "Cedar_Parking_Payments" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -224,7 +224,7 @@ module "Cedar_Parking_Payments" {
 }
 
 module "Citypay_Import" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -260,7 +260,7 @@ module "Citypay_Import" {
 }
 
 module "Ringgo_Daily_Transactions" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -296,7 +296,7 @@ module "Ringgo_Daily_Transactions" {
 }
 
 module "Ringgo_session_forecast" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -332,7 +332,7 @@ module "Ringgo_session_forecast" {
 }
 
 module "Voucher_Import" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -367,7 +367,7 @@ module "Voucher_Import" {
   }
 }
 module "Permit_Diesel_Electric_Forecast" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -403,7 +403,7 @@ module "Permit_Diesel_Electric_Forecast" {
 }
 
 module "housing_rent_position" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -438,7 +438,7 @@ module "housing_rent_position" {
   }
 }
 module "parking_permits_consultation_hub_survey" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -473,7 +473,7 @@ module "parking_permits_consultation_hub_survey" {
   }
 }
 module "parking_eta_decision_records" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -508,7 +508,7 @@ module "parking_eta_decision_records" {
   }
 }
 module "pcn_permits_nlpg_llpg_matching_via_athena" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -543,7 +543,7 @@ module "pcn_permits_nlpg_llpg_matching_via_athena" {
   }
 }
 module "unmatched_cedar_batches" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -578,7 +578,7 @@ module "unmatched_cedar_batches" {
   }
 }
 module "unmatched_citypay_batches" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -613,7 +613,7 @@ module "unmatched_citypay_batches" {
   }
 }
 module "calendar" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -648,7 +648,7 @@ module "calendar" {
   }
 }
 module "bailiff_return" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -683,7 +683,7 @@ module "bailiff_return" {
   }
 }
 module "bailiff_allocation" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -718,7 +718,7 @@ module "bailiff_allocation" {
   }
 }
 module "bailiff_warrant_status" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -753,7 +753,7 @@ module "bailiff_warrant_status" {
   }
 }
 module "parking_cycle_hangar_denormalised_backfill" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -788,7 +788,7 @@ module "parking_cycle_hangar_denormalised_backfill" {
   }
 }
 module "parking_max_user_records" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -823,7 +823,7 @@ module "parking_max_user_records" {
   }
 }
 module "cycle_hangar_fees" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -858,7 +858,7 @@ module "cycle_hangar_fees" {
   }
 }
 module "Ringgo_MC_Locations" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -893,7 +893,7 @@ module "Ringgo_MC_Locations" {
   }
 }
 module "interim_cycle_wait_list" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -928,7 +928,7 @@ module "interim_cycle_wait_list" {
   }
 }
 module "parking_ringgo_fuel_type_monthly" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -964,7 +964,7 @@ module "parking_ringgo_fuel_type_monthly" {
   }
 }
 module "parking_visitor_voucher_monthly_review" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -1000,7 +1000,7 @@ module "parking_visitor_voucher_monthly_review" {
   }
 }
 module "parking_trends_co2_emissions_monthly" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -1036,7 +1036,7 @@ module "parking_trends_co2_emissions_monthly" {
   }
 }
 module "parking_permit_diesel_trends_as_of_1st_of_month" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -1072,7 +1072,7 @@ module "parking_permit_diesel_trends_as_of_1st_of_month" {
   }
 }
 module "parking_permit_co2_gt_150_by_month" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -1108,7 +1108,7 @@ module "parking_permit_co2_gt_150_by_month" {
   }
 }
 module "parking_permit_by_emmission_band" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -1144,7 +1144,7 @@ module "parking_permit_by_emmission_band" {
   }
 }
 module "ops_dashboard_link" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -1180,7 +1180,7 @@ module "ops_dashboard_link" {
   }
 }
 module "forecast_dashboard_link" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -1216,7 +1216,7 @@ module "forecast_dashboard_link" {
   }
 }
 module "bailiff_dashboard_link" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -1252,7 +1252,7 @@ module "bailiff_dashboard_link" {
   }
 }
 module "Equita_Weekly_Data" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -1288,7 +1288,7 @@ module "Equita_Weekly_Data" {
   }
 }
 module "Marston_Weekly_Data" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -1324,7 +1324,7 @@ module "Marston_Weekly_Data" {
   }
 }
 module "Newlyn_Weekly_Data" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -1360,7 +1360,7 @@ module "Newlyn_Weekly_Data" {
   }
 }
 module "Whyte_Weekly_Data" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -1396,7 +1396,7 @@ module "Whyte_Weekly_Data" {
   }
 }
 module "smt_dashboard_link" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -1433,7 +1433,7 @@ module "smt_dashboard_link" {
 }
 
 module "hackney_carpark" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -1470,7 +1470,7 @@ module "hackney_carpark" {
 }
 
 module "land_reg_registered_leases_greater_london_2026_04" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -1506,7 +1506,7 @@ module "land_reg_registered_leases_greater_london_2026_04" {
 }
 
 module "housing_sc22_23_block_repairs" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -1542,7 +1542,7 @@ module "housing_sc22_23_block_repairs" {
 }
 
 module "housing_sc22_23_estate_repairs" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -1578,7 +1578,7 @@ module "housing_sc22_23_estate_repairs" {
 }
 
 module "housing_sc22_23_estate_roads" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -1614,7 +1614,7 @@ module "housing_sc22_23_estate_roads" {
 }
 
 module "housing_sc22_23_lift_maint_by_block" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -1650,7 +1650,7 @@ module "housing_sc22_23_lift_maint_by_block" {
 }
 
 module "housing_sc22_23_lift_maint_by_lift" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
@@ -1686,7 +1686,7 @@ module "housing_sc22_23_lift_maint_by_lift" {
 }
 
 module "offence_codes_and_levels" {
-  count                          = local.is_live_environment ? 1 : 0
+  count                          = local.is_production_environment ? 1 : 0
   source                         = "../modules/import-spreadsheet-file-from-g-drive"
   is_production_environment      = local.is_production_environment
   is_live_environment            = local.is_live_environment
