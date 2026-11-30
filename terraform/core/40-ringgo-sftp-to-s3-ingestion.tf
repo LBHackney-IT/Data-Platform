@@ -53,6 +53,10 @@ locals {
 resource "aws_glue_catalog_database" "parking_ringgo_sftp_catalog_database" {
   count = local.is_production_environment ? 1 : 0
   name  = "${local.short_identifier_prefix}parking-ringgo-sftp-raw-zone"
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 module "ringgo_sftp_data_to_raw" {
