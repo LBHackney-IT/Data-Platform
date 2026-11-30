@@ -1,21 +1,41 @@
 resource "aws_glue_catalog_database" "hackney_synergy_live" {
   name = "${local.glue_database_prefix}hackney_synergy_live"
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "aws_glue_catalog_database" "hackney_casemanagement_live" {
   name = "${local.glue_database_prefix}hackney_casemanagement_live"
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "aws_glue_catalog_database" "housing_nec_migration_database" {
   name = "${local.glue_database_prefix}housing_nec_migration"
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "aws_glue_catalog_database" "housing_nec_migration_live_database" {
   name = "${local.glue_database_prefix}housing_nec_migration_live"
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "aws_glue_catalog_database" "housing_nec_migration_outputs_database" {
   name = "${local.glue_database_prefix}housing_nec_migration_outputs"
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "aws_glue_catalog_database" "housing_nec_migration_partition_databases" {
@@ -23,6 +43,10 @@ resource "aws_glue_catalog_database" "housing_nec_migration_partition_databases"
   for_each = local.housing_nec_migration_partition_databases
 
   name = "${local.glue_database_prefix}${each.value}"
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "aws_glue_catalog_database" "housing_nec_migration_output_databases" {
@@ -30,34 +54,66 @@ resource "aws_glue_catalog_database" "housing_nec_migration_output_databases" {
   for_each = local.housing_nec_migration_output_databases
 
   name = "${local.glue_database_prefix}${each.value}"
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "aws_glue_catalog_database" "housing_nec_migration_data_quality" {
   name = "${local.glue_database_prefix}housing_nec_migration_data_quality"
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "aws_glue_catalog_database" "ctax_raw_zone" {
   name = "${local.glue_database_prefix}ctax_raw_zone"
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "aws_glue_catalog_database" "nndr_raw_zone" {
   name = "${local.glue_database_prefix}nndr_raw_zone"
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "aws_glue_catalog_database" "hben_raw_zone" {
   name = "${local.glue_database_prefix}hben_raw_zone"
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "aws_glue_catalog_database" "metastore" {
   name = "${local.glue_database_prefix}metastore"
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "aws_glue_catalog_database" "housing_service_requests_ieg4" {
   name = "${local.glue_database_prefix}housing_service_requests_ieg4"
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "aws_glue_catalog_database" "arcus_archive" {
   name = "${local.glue_database_prefix}arcus_archive"
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 locals {
@@ -76,6 +132,10 @@ resource "aws_glue_catalog_database" "department_user_uploads" {
   for_each = local.department_user_uploads_databases
 
   name = each.value
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 # Keep the Tascomi Glue catalog databases (extracted from the old 24-aws-glue-tascomi-data.tf)
@@ -106,4 +166,8 @@ resource "aws_glue_catalog_database" "trusted_zone_tascomi" {
 resource "aws_glue_catalog_database" "private_sector_housing_raw" {
   name        = "${local.glue_database_prefix}private_sector_housing_raw"
   description = "Data will be used by the Data and Insight team, not the Housing department."
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }

@@ -167,4 +167,8 @@ resource "aws_glue_catalog_table" "cloudtrail_management_events" {
       type = "struct<tlsversion:string,ciphersuite:string,clientprovidedhostheader:string>"
     }
   }
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
