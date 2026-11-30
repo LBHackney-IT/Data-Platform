@@ -15,7 +15,7 @@ Production data access only through Athena
 
   DataPlatformHousingStg users or the SageMaker execution role
     -> use the existing housing Athena workgroup
-    -> use the prod__housing-raw-zone and prod__housing-refined-zone Glue links
+    -> use the housing-raw-zone and housing-refined-zone Glue links
     -> receive Lake Formation access through the shared production LF-Tags
        department=housing and zone=raw/refined
     -> can query tables in the production housing-raw-zone and
@@ -40,12 +40,12 @@ Access boundaries
 locals {
   housing_additional_needs_ml_staging = local.is_live_environment && local.environment == "stg"
 
-  # dap-infrastructure creates these resource links in staging. This map links
-  # each existing local name to its target database in the production catalog.
-  housing_additional_needs_existing_production_resource_links = {
-    "prod__housing-raw-zone"     = "housing-raw-zone"
-    "prod__housing-refined-zone" = "housing-refined-zone"
-  }
+  # dap-infrastructure creates a resource link in staging for each of these
+  # production databases, with the same name as its target database.
+  housing_additional_needs_production_databases = toset([
+    "housing-raw-zone",
+    "housing-refined-zone",
+  ])
 }
 
 resource "aws_ecr_repository" "housing_additional_needs_ml" {
@@ -130,10 +130,10 @@ data "aws_iam_policy_document" "housing_additional_needs_sagemaker_execution" {
         "arn:aws:glue:${var.aws_deploy_region}:${var.aws_deploy_account_id}:catalog",
         "arn:aws:glue:${var.aws_deploy_region}:${data.aws_secretsmanager_secret_version.production_account_id.secret_string}:catalog",
       ],
-      [for database in keys(local.housing_additional_needs_existing_production_resource_links) : "arn:aws:glue:${var.aws_deploy_region}:${var.aws_deploy_account_id}:database/${database}"],
-      [for database in keys(local.housing_additional_needs_existing_production_resource_links) : "arn:aws:glue:${var.aws_deploy_region}:${var.aws_deploy_account_id}:table/${database}/*"],
-      [for database in values(local.housing_additional_needs_existing_production_resource_links) : "arn:aws:glue:${var.aws_deploy_region}:${data.aws_secretsmanager_secret_version.production_account_id.secret_string}:database/${database}"],
-      [for database in values(local.housing_additional_needs_existing_production_resource_links) : "arn:aws:glue:${var.aws_deploy_region}:${data.aws_secretsmanager_secret_version.production_account_id.secret_string}:table/${database}/*"],
+      [for database in local.housing_additional_needs_production_databases : "arn:aws:glue:${var.aws_deploy_region}:${var.aws_deploy_account_id}:database/${database}"],
+      [for database in local.housing_additional_needs_production_databases : "arn:aws:glue:${var.aws_deploy_region}:${var.aws_deploy_account_id}:table/${database}/*"],
+      [for database in local.housing_additional_needs_production_databases : "arn:aws:glue:${var.aws_deploy_region}:${data.aws_secretsmanager_secret_version.production_account_id.secret_string}:database/${database}"],
+      [for database in local.housing_additional_needs_production_databases : "arn:aws:glue:${var.aws_deploy_region}:${data.aws_secretsmanager_secret_version.production_account_id.secret_string}:table/${database}/*"],
     )
   }
 
@@ -312,10 +312,10 @@ data "aws_iam_policy_document" "housing_additional_needs_staging_sso" {
         "arn:aws:glue:${var.aws_deploy_region}:${var.aws_deploy_account_id}:catalog",
         "arn:aws:glue:${var.aws_deploy_region}:${data.aws_secretsmanager_secret_version.production_account_id.secret_string}:catalog",
       ],
-      [for database in keys(local.housing_additional_needs_existing_production_resource_links) : "arn:aws:glue:${var.aws_deploy_region}:${var.aws_deploy_account_id}:database/${database}"],
-      [for database in keys(local.housing_additional_needs_existing_production_resource_links) : "arn:aws:glue:${var.aws_deploy_region}:${var.aws_deploy_account_id}:table/${database}/*"],
-      [for database in values(local.housing_additional_needs_existing_production_resource_links) : "arn:aws:glue:${var.aws_deploy_region}:${data.aws_secretsmanager_secret_version.production_account_id.secret_string}:database/${database}"],
-      [for database in values(local.housing_additional_needs_existing_production_resource_links) : "arn:aws:glue:${var.aws_deploy_region}:${data.aws_secretsmanager_secret_version.production_account_id.secret_string}:table/${database}/*"],
+      [for database in local.housing_additional_needs_production_databases : "arn:aws:glue:${var.aws_deploy_region}:${var.aws_deploy_account_id}:database/${database}"],
+      [for database in local.housing_additional_needs_production_databases : "arn:aws:glue:${var.aws_deploy_region}:${var.aws_deploy_account_id}:table/${database}/*"],
+      [for database in local.housing_additional_needs_production_databases : "arn:aws:glue:${var.aws_deploy_region}:${data.aws_secretsmanager_secret_version.production_account_id.secret_string}:database/${database}"],
+      [for database in local.housing_additional_needs_production_databases : "arn:aws:glue:${var.aws_deploy_region}:${data.aws_secretsmanager_secret_version.production_account_id.secret_string}:table/${database}/*"],
     )
   }
 
@@ -455,11 +455,10 @@ locals {
 
   housing_additional_needs_staging_database_grants = merge([
     for principal_name, principal_arn in local.housing_additional_needs_staging_principals : {
-      for link_name, source_database in local.housing_additional_needs_existing_production_resource_links :
-      "${principal_name}-${link_name}" => {
-        link_name       = link_name
-        source_database = source_database
-        principal_arn   = principal_arn
+      for database_name in local.housing_additional_needs_production_databases :
+      "${principal_name}-${database_name}" => {
+        database_name = database_name
+        principal_arn = principal_arn
       }
     }
   ]...)
@@ -542,8 +541,9 @@ resource "aws_lakeformation_permissions" "housing_additional_needs_staging_resou
   principal   = each.value.principal_arn
   permissions = ["DESCRIBE"]
 
+  # The staging resource link, which has the production database's name.
   database {
-    name = each.value.link_name
+    name = each.value.database_name
   }
 
   lifecycle {
@@ -561,7 +561,7 @@ resource "aws_lakeformation_opt_in" "housing_additional_needs_staging_shared_dat
   resource_data {
     database {
       catalog_id = data.aws_secretsmanager_secret_version.production_account_id.secret_string
-      name       = each.value.source_database
+      name       = each.value.database_name
     }
   }
 
@@ -581,7 +581,7 @@ resource "aws_lakeformation_opt_in" "housing_additional_needs_staging_shared_tab
   resource_data {
     table {
       catalog_id    = data.aws_secretsmanager_secret_version.production_account_id.secret_string
-      database_name = each.value.source_database
+      database_name = each.value.database_name
       wildcard      = true
     }
   }
@@ -589,4 +589,48 @@ resource "aws_lakeformation_opt_in" "housing_additional_needs_staging_shared_tab
   depends_on = [
     aws_lakeformation_opt_in.housing_additional_needs_staging_shared_database,
   ]
+}
+
+# The grants used to be keyed by the prod__ resource link names. Move the
+# opt-ins to the new keys instead of replacing them: Lake Formation rejects
+# concurrent opt-in changes for the same principal.
+
+moved {
+  from = aws_lakeformation_opt_in.housing_additional_needs_staging_shared_database["sagemaker_execution-prod__housing-raw-zone"]
+  to   = aws_lakeformation_opt_in.housing_additional_needs_staging_shared_database["sagemaker_execution-housing-raw-zone"]
+}
+
+moved {
+  from = aws_lakeformation_opt_in.housing_additional_needs_staging_shared_database["sagemaker_execution-prod__housing-refined-zone"]
+  to   = aws_lakeformation_opt_in.housing_additional_needs_staging_shared_database["sagemaker_execution-housing-refined-zone"]
+}
+
+moved {
+  from = aws_lakeformation_opt_in.housing_additional_needs_staging_shared_database["housing_sso-prod__housing-raw-zone"]
+  to   = aws_lakeformation_opt_in.housing_additional_needs_staging_shared_database["housing_sso-housing-raw-zone"]
+}
+
+moved {
+  from = aws_lakeformation_opt_in.housing_additional_needs_staging_shared_database["housing_sso-prod__housing-refined-zone"]
+  to   = aws_lakeformation_opt_in.housing_additional_needs_staging_shared_database["housing_sso-housing-refined-zone"]
+}
+
+moved {
+  from = aws_lakeformation_opt_in.housing_additional_needs_staging_shared_table["sagemaker_execution-prod__housing-raw-zone"]
+  to   = aws_lakeformation_opt_in.housing_additional_needs_staging_shared_table["sagemaker_execution-housing-raw-zone"]
+}
+
+moved {
+  from = aws_lakeformation_opt_in.housing_additional_needs_staging_shared_table["sagemaker_execution-prod__housing-refined-zone"]
+  to   = aws_lakeformation_opt_in.housing_additional_needs_staging_shared_table["sagemaker_execution-housing-refined-zone"]
+}
+
+moved {
+  from = aws_lakeformation_opt_in.housing_additional_needs_staging_shared_table["housing_sso-prod__housing-raw-zone"]
+  to   = aws_lakeformation_opt_in.housing_additional_needs_staging_shared_table["housing_sso-housing-raw-zone"]
+}
+
+moved {
+  from = aws_lakeformation_opt_in.housing_additional_needs_staging_shared_table["housing_sso-prod__housing-refined-zone"]
+  to   = aws_lakeformation_opt_in.housing_additional_needs_staging_shared_table["housing_sso-housing-refined-zone"]
 }
