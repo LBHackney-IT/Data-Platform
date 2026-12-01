@@ -21,42 +21,6 @@ resource "aws_glue_crawler" "streetscene_street_systems_raw_zone" {
   tags = module.tags.values
 }
 
-locals {
-  departments = {
-    parking            = module.department_parking_data_source
-    housing            = module.department_housing_data_source
-    data_and_insight   = module.department_data_and_insight_data_source
-    child_fam_services = module.department_children_family_services_data_source
-    unrestricted       = module.department_unrestricted_data_source
-    env_services       = module.department_environmental_services_data_source
-    env_health         = module.department_env_health_data_source
-  }
-}
-
-resource "aws_glue_crawler" "google_sheet_ingestion_raw_zone" {
-  for_each      = local.is_production_environment ? local.departments : {}
-  name          = "${local.short_identifier_prefix}${each.value.identifier}-google-sheet-ingestion-raw-zone"
-  role          = data.aws_iam_role.glue_role.arn
-  database_name = each.value.raw_zone_catalog_database_name
-
-  s3_target {
-    path = "s3://${module.raw_zone_data_source.bucket_id}/${each.value.identifier}/google-sheets-new/"
-  }
-
-  configuration = jsonencode({
-    Version = 1.0
-    Grouping = {
-      TableLevelConfiguration = 4
-      TableGroupingPolicy     = "CombineCompatibleSchemas"
-    }
-    CrawlerOutput = {
-      Partitions = { AddOrUpdateBehavior = "InheritFromTable" }
-      Tables     = { AddOrUpdateBehavior = "MergeNewColumns" }
-    }
-  })
-  tags = module.tags.values
-}
-
 resource "aws_glue_crawler" "housing_service_requests_ieg4" {
   count         = local.is_production_environment ? 1 : 0
   name          = "housing-service-requests-ieg4-crawler"
