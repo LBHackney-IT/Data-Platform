@@ -33,7 +33,7 @@ Access boundaries
   - SageMaker also queries production tables through Athena from staging;
     it does not assume a production role or directly read production S3.
   - dap-infrastructure owns the cross-account database shares and Glue links.
-  - Additional Needs trusted-zone data exists only in staging.
+  - Additional Needs predictions and processed-notes data exist only in staging (stg__housing-refined-zone).
   - Project-specific access resources are kept in this file for later removal.
 */
 
@@ -46,6 +46,9 @@ locals {
     "housing-raw-zone",
     "housing-refined-zone",
   ])
+
+  # Staging database holding the additional needs predictions and the processed-notes log.
+  housing_additional_needs_staging_refined_database = "stg__housing-refined-zone"
 }
 
 resource "aws_ecr_repository" "housing_additional_needs_ml" {
@@ -135,6 +138,23 @@ data "aws_iam_policy_document" "housing_additional_needs_sagemaker_execution" {
       [for database in local.housing_additional_needs_production_databases : "arn:aws:glue:${var.aws_deploy_region}:${data.aws_secretsmanager_secret_version.production_account_id.secret_string}:database/${database}"],
       [for database in local.housing_additional_needs_production_databases : "arn:aws:glue:${var.aws_deploy_region}:${data.aws_secretsmanager_secret_version.production_account_id.secret_string}:table/${database}/*"],
     )
+  }
+
+  # Processed-notes log, scored views, and model predictions live in the stg refined zone.
+  statement {
+    sid = "ReadStagingRefinedZoneTables"
+    actions = [
+      "glue:GetDatabase",
+      "glue:GetTable",
+      "glue:GetTables",
+      "glue:GetPartition",
+      "glue:GetPartitions",
+      "glue:BatchGetPartition",
+    ]
+    resources = [
+      "arn:aws:glue:${var.aws_deploy_region}:${var.aws_deploy_account_id}:database/${local.housing_additional_needs_staging_refined_database}",
+      "arn:aws:glue:${var.aws_deploy_region}:${var.aws_deploy_account_id}:table/${local.housing_additional_needs_staging_refined_database}/*",
+    ]
   }
 
   statement {
@@ -256,21 +276,43 @@ data "aws_iam_policy_document" "housing_additional_needs_ecs_read" {
   }
 
   statement {
-    sid = "ReadMLStoragePredictions"
-    actions = ["s3:GetObject"]
+    sid       = "ReadMLStoragePredictions"
+    actions   = ["s3:GetObject"]
     resources = ["${module.housing_additional_needs_ml_storage[0].bucket_arn}/predictions/*"]
   }
 
   statement {
-    sid = "DecryptMLStorage"
-    actions = ["kms:Decrypt"]
+    sid       = "DecryptMLStorage"
+    actions   = ["kms:Decrypt"]
+    resources = [module.housing_additional_needs_ml_storage[0].kms_key_arn]
+  }
+
+  statement {
+    sid = "WriteProcessedNotesLog"
+    actions = [
+      "s3:GetObject",
+      "s3:PutObject",
+      "s3:DeleteObject",
+      "s3:AbortMultipartUpload",
+      "s3:ListMultipartUploadParts",
+    ]
+    resources = ["${module.housing_additional_needs_ml_storage[0].bucket_arn}/tracking/*"]
+  }
+
+  statement {
+    sid = "EncryptProcessedNotesLog"
+    actions = [
+      "kms:Encrypt",
+      "kms:GenerateDataKey*",
+      "kms:DescribeKey",
+    ]
     resources = [module.housing_additional_needs_ml_storage[0].kms_key_arn]
   }
 }
 
 resource "aws_iam_role_policy" "housing_additional_needs_ecs_read" {
   count  = local.housing_additional_needs_ml_staging ? 1 : 0
-  name   = "housing-additional-needs-ecs-read"
+  name   = "housing-additional-needs-ecs-read-write-from-ml-bucket"
   role   = "dataplatform-stg-housing-ecs-task-role"
   policy = data.aws_iam_policy_document.housing_additional_needs_ecs_read[0].json
 }
@@ -401,7 +443,9 @@ data "aws_iam_policy_document" "housing_additional_needs_airflow" {
     sid = "RunAdditionalNeedsProcessing"
     actions = [
       "sagemaker:CreateProcessingJob",
-      "sagemaker:DescribeProcessingJob"
+      "sagemaker:DescribeProcessingJob",
+      # Required because the DAG passes Tags to CreateProcessingJob.
+      "sagemaker:AddTags",
     ]
     resources = [
       "arn:aws:sagemaker:${var.aws_deploy_region}:${var.aws_deploy_account_id}:processing-job/housing-additional-needs-*"
