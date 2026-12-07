@@ -58,6 +58,7 @@ locals {
   nec_migration_partition_dates = [
     "2025-12-19",
     "2026-03-27",
+    "2026-12-07",
   ]
 
   nec_migration_partition_dates_by_suffix = {
