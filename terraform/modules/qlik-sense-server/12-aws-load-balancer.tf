@@ -75,12 +75,13 @@ resource "aws_lb_target_group_attachment" "qlik-sense-tg-attachment" {
 }
 
 resource "aws_alb" "qlik_sense" {
-  name               = "${var.short_identifier_prefix}qlik-sense-alb"
-  internal           = true
-  load_balancer_type = "application"
-  security_groups    = [aws_security_group.qlik_sense_alb.id]
-  subnets            = data.aws_subnet.subnets.*.id
-  idle_timeout       = 4000
+  name                       = "${var.short_identifier_prefix}qlik-sense-alb"
+  internal                   = true
+  load_balancer_type         = "application"
+  enable_deletion_protection = true
+  security_groups            = [aws_security_group.qlik_sense_alb.id]
+  subnets                    = data.aws_subnet.subnets.*.id
+  idle_timeout               = 4000
   lifecycle {
     prevent_destroy = true
   }
